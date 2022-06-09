@@ -26,8 +26,14 @@ Un hilo es un flujo de ejecución a través del código de proceso, con su propi
 ## ACTOR MODEL
 
 Un actor es considerado como una primitiva unidad fundamental de computación, es “eso” que recibe un mensaje y hace un computo basado en aquel mensaje. Un actor es una idea bastante similar a lo que se hace en programación orientada a objetos: Un objeto recibe un mensaje (llamada de un método) y hace algo dependiendo en que mensaje recibe (que método estamos llamando). La diferencia fundamental es que los actores son completamente independientes uno del otro y nunca compartirán memoria, también es necesario mencionar que un actor puede mantener un estado privado que no puede ser modificado directamente por otro actor. 
-Propiedades de un Actor: Un actor es un proceso con dirección, la dirección es como envías un mensaje a otro actor, los actores pueden tener varias direcciones o una única dirección, así mismo puedes asignar una sola dirección a varios actores, de esta forma es posible satisfacer las demandas de tráfico si un actor no es suficiente.
 
+Por lo general un sistema de actores está conformado por 3 elementos:
+
+* **Mensajes:** asincrónicos y contienen cualquier tipo de información.
+* **Buzón:** lugar en el que se almacenan los mensajes para el Actor, con la información para procesar.
+* **Actor:** proceso, que se encarga de realizar una acción según el mensaje que recibe.
+
+Propiedades de un Actor: Un actor es un proceso con dirección, la dirección es como envías un mensaje a otro actor, los actores pueden tener varias direcciones o una única dirección, así mismo puedes asignar una sola dirección a varios actores, de esta forma es posible satisfacer las demandas de tráfico si un actor no es suficiente.
 Un actor tiene las siguientes tareas:
 
 * Almacenar Información.
@@ -37,8 +43,7 @@ Un actor tiene las siguientes tareas:
 
 ## DIFERENCIAS ENTRE THREAD MODEL VS ACTOR MODEL
 * El modelo de threads está basado en bloqueos y datos compartidos, el modelo Actor proporciona otro modelo que no comparte ningún dato, sino que se basa en el paso de mensajes para realizar la programación concurrente.
-* Cada thread pertenece exactamente a un proceso y ningún hilo puede existir fuera de un proceso. 
-* Cada thread representa un flujo de control independiente.
+* Los threads comparten una memoria, por lo cual cuando hay un proceso de varios hilos todos comparten una misma memoria y si uno falla todo el proceso falla. En cambio, los actores tienen una memoria propia, por lo cual permite continuar con su ejecución así se halla encontrado algún error.
 * El sistema de actores está organizado en una jerarquía en forma de árbol.
 * El Actor puede realizar la poderosa función de la programación paralela, es un mecanismo de concurrencia basado en el modelo de eventos.
 * Los actores pueden considerarse entidades independientes y no están relacionados entre sí. Sin embargo, pueden comunicarse a través de mensajes.
@@ -49,6 +54,10 @@ Un actor tiene las siguientes tareas:
 
 How the Actor Model Meets the Needs of Modern, Distributed Systems • Akka Documentation. (s. f.). Actor Model. https://doc.akka.io/docs/akka/current/typed/guide/actors-intro.html
 
+Onsurbe, J. (2021, 9 marzo). ¿Qué son los sistemas de actores? Una breve aproximación. BBVA Next Technologies. https://www.bbvanexttechnologies.com/blogs/que-son-los-sistemas-de-actores-una-breve-aproximacion/
+
 Introducción a Akka para Java con ejemplos. (s. f.). Introducción. https://www.adictosaltrabajo.com/2015/10/26/introduccion-a-akka-para-java-con-ejemplos/
+
+Alonso, J. S. (2015, 26 octubre). Introducción a Akka para Java con ejemplos. Adictos al trabajo. https://www.adictosaltrabajo.com/2015/10/26/introduccion-a-akka-para-java-con-ejemplos/
 
 Introduction to Threads and Multithreading in OS | Studytonight. (s. f.). Introduction. https://www.studytonight.com/operating-system/multithreading
